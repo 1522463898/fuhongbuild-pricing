@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>建筑工具 · 订阅中心</title>
+  <!-- 国内镜像库 -->
+  <script src="//static.fuhongweb.cn/tailwind/3.4.17"></script>
+  <link href="//static.fuhongweb.cn/font-awesome/6.7.2/css/all.css" rel="stylesheet">
+  <!-- 灵动岛通知 -->
+  <script src="//static.fuhongweb.cn/showTipMessage_ios.js"></script>
+  <style>
+    body { background: #f2f6fc; }
+    .plan-card, .perm-card, .goods-item {
+      transition: all 0.2s ease;
+      border: 1px solid #e2eaf5;
+    }
+    .plan-card:hover, .perm-card:hover, .goods-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px -8px rgba(26, 80, 170, 0.10);
+      border-color: #b8cde0;
+    }
+    .price-pill {
+      background: #f0f5fe;
+      border-radius: 40px;
+      padding: 6px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .price-pill .yen { color: #5a7a9a; font-size: 13px; }
+    .price-pill .num { font-weight: 700; font-size: 20px; color: #1a3a5a; }
+    .price-pill .period { color: #5a7a9a; font-size: 12px; }
+    .price-pill .sep { color: #c5d5e8; font-size: 14px; }
+    .quota-badge {
+      background: #e8f0fe;
+      border-radius: 30px;
+      padding: 2px 14px;
+      font-weight: 600;
+      font-size: 13px;
+      color: #1a4a7a;
+      display: inline-block;
+    }
+    .goods-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: #e8f0fe;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #2a6a9a;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .section-line {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 2px solid #dce6f2;
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+    }
+    .section-line .icon-wrap {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #1a4a7a;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+    .slot-highlight {
+      background: #f0f6fe;
+      border-left: 6px solid #4a8aba;
+      border-radius: 16px;
+    }
+    .footer-divider { border-top: 2px solid #dce6f2; }
+    .tag {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      padding: 2px 10px;
+      border-radius: 30px;
+      background: #e8f0fe;
+      color: #2a5a7a;
+    }
+    .tag-highlight { background: #d4e4fa; color: #1a4a7a; }
+    .goods-icon-text {
+      font-size: 22px;
+      font-weight: 700;
+      color: #2a6a9a;
+    }
+    @media (max-width: 640px) {
+      .price-pill { padding: 4px 10px; gap: 4px; }
+      .price-pill .num { font-size: 17px; }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased text-[#1a3a5a] py-6 px-4 bg-[#f2f6fc]">
+
+<div class="max-w-6xl mx-auto">
+
+  <!-- 头部 -->
+  <div class="flex items-center gap-4 mb-6">
+    <div class="w-12 h-12 rounded-2xl bg-[#1a4a7a] flex items-center justify-center text-white text-2xl shadow-md shadow-[#1a4a7a]/20">
+      <i class="fa-solid fa-cubes"></i>
+    </div>
+    <div>
+      <h1 class="text-3xl font-bold tracking-tight text-[#1a3a5a]">建筑工具</h1>
+      <p class="text-sm text-[#4a7a9a] flex items-center gap-2">
+        <i class="fa-regular fa-rectangle-list"></i> 订阅套餐 · 永久套餐 · 单独商品
+      </p>
+    </div>
+  </div>
+
+  <!-- ===== 订阅套餐 ===== -->
+  <div class="section-line">
+    <div class="icon-wrap"><i class="fa-regular fa-calendar-check"></i></div>
+    <span class="text-2xl font-bold text-[#1a3a5a]">订阅套餐</span>
+    <span class="text-sm text-[#4a7a9a] font-medium ml-1">月付 / 季付 / 年付</span>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+    <!-- Pro -->
+    <div class="plan-card bg-white rounded-2xl p-5 shadow-sm">
+      <div class="flex items-center justify-between">
+        <span class="font-bold text-xl text-[#1a3a5a]">Pro</span>
+        <span class="tag">入门</span>
+      </div>
+      <div class="price-pill mt-3 w-full justify-center">
+        <span class="yen">¥</span><span class="num">10</span><span class="period">/月</span>
+        <span class="sep">|</span>
+        <span class="yen">¥</span><span class="num">28</span><span class="period">/季</span>
+        <span class="sep">|</span>
+        <span class="yen">¥</span><span class="num">98</span><span class="period">/年</span>
+      </div>
+      <div class="mt-4 space-y-1.5 text-sm text-[#2a4a6a]">
+        <div><span class="quota-badge">20</span> 额度/月</div>
+        <div><span class="quota-badge">0</span> 默认卡槽</div>
+      </div>
+      <div class="mt-3 text-xs text-[#7a9aba]"><i class="fa-regular fa-circle-xmark mr-1"></i>机器人能力 无</div>
+    </div>
+
+    <!-- Plus -->
+    <div class="plan-card bg-white rounded-2xl p-5 shadow-sm">
+      <div class="flex items-center justify-between">
+        <span class="font-bold text-xl text-[#1a3a5a]">Plus</span>
+        <span class="tag">进阶</span>
+      </div>
+      <div class="price-pill mt-3 w-full justify-center">
+        <span class="yen">¥</span><span class="num">30</span><span class="period">/月</span>
+        <span class="sep">|</span>
+        <span class="yen">¥</span><span class="num">80</span><span class="period">/季</span>
+        <span class="sep">|</span>
+        <span class="yen">¥</span><span class="num">268</span><span class="period">/年</span>
+      </div>
+      <div class="mt-4 space-y-1.5 text-sm text-[#2a4a6a]">
+        <div><span class="quota-badge">50</span> 额度/月</div>
+        <div><span class="quota-badge">1</span> 默认卡槽</div>
+      </div>
+      <div class="mt-3 text-xs text-[#7a9aba]"><i class="fa-regular fa-circle-xmark mr-1"></i>机器人能力 无</div>
+    </div>
+
+    <!-- Ultra -->
+    <div class="plan-card bg-white rounded-2xl p-5 shadow-sm border-t-4 border-t-[#3a7aba]">
+      <div class="flex items-center justify-between">
+        <span class="font-bold text-xl text-[#1a3a5a]">Ultra</span>
+        <span class="tag tag-highlight">高能</span>
+      </div>
+      <div class="price-pill mt-3 w-full justify-center">
+        <span class="yen">¥</span><span class="num">50</span><span class="period">/月</span>
+        <span class="sep">|</span>
+        <span class="yen">¥</span><span class="num">138</span><span class="period">/季</span>
+        <span class="sep">|</span>
+        <span class="yen">¥</span><span class="num">428</span><span class="period">/年</span>
+      </div>
+      <div class="mt-4 space-y-1.5 text-sm text-[#2a4a6a]">
+        <div><span class="quota-badge">100</span> 额度/月</div>
+        <div><span class="quota-badge">2</span> 默认卡槽</div>
+      </div>
+      <div class="mt-3 text-xs text-[#2a7a5a]"><i class="fa-regular fa-circle-check mr-1"></i>随套餐赠送</div>
+    </div>
+
+    <!-- Max -->
+    <div class="plan-card bg-white rounded-2xl p-5 shadow-sm border-t-4 border-t-[#3a7aba]">
+      <div class="flex items-center justify-between">
+        <span class="font-bold text-xl text-[#1a3a5a]">Max</span>
+        <span class="tag tag-highlight">旗舰</span>
+      </div>
+      <div class="price-pill mt-3 w-full justify-center">
+        <span class="yen">¥</span><span class="num">80</span><span class="period">/月</span>
+        <span class="sep">|</span>
+        <span class="yen">¥</span><span class="num">218</span><span class="period">/季</span>
+        <span class="sep">|</span>
+        <span class="yen">¥</span><span class="num">788</span><span class="period">/年</span>
+      </div>
+      <div class="mt-4 space-y-1.5 text-sm text-[#2a4a6a]">
+        <div><span class="quota-badge">180</span> 额度/月</div>
+        <div><span class="quota-badge">3</span> 默认卡槽</div>
+      </div>
+      <div class="mt-3 text-xs text-[#2a7a5a]"><i class="fa-regular fa-circle-check mr-1"></i>随套餐赠送</div>
+    </div>
+
+    <!-- 商业 -->
+    <div class="plan-card bg-white rounded-2xl p-5 shadow-sm border-2 border-[#b8cde0]">
+      <div class="flex items-center justify-between">
+        <span class="font-bold text-xl text-[#1a3a5a]">商业</span>
+        <span class="tag tag-highlight">团队</span>
+      </div>
+      <div class="price-pill mt-3 w-full justify-center">
+        <span class="yen">¥</span><span class="num">328</span><span class="period">/月</span>
+        <span class="sep">|</span>
+        <span class="yen">¥</span><span class="num">688</span><span class="period">/季</span>
+        <span class="sep">|</span>
+        <span class="yen">¥</span><span class="num">888</span><span class="period">/年</span>
+      </div>
+      <div class="mt-4 space-y-1.5 text-sm text-[#2a4a6a]">
+        <div><span class="quota-badge">∞</span> 额度/月</div>
+        <div><span class="quota-badge">5</span> 默认卡槽</div>
+      </div>
+      <div class="mt-3 text-xs text-[#2a7a5a]"><i class="fa-regular fa-circle-check mr-1"></i>随套餐赠送</div>
+    </div>
+  </div>
+
+  <!-- ===== 永久套餐 ===== -->
+  <div class="section-line mt-12">
+    <div class="icon-wrap"><i class="fa-regular fa-gem"></i></div>
+    <span class="text-2xl font-bold text-[#1a3a5a]">永久套餐</span>
+    <span class="text-sm text-[#4a7a9a] font-medium ml-1">一次性购买，长期有效</span>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+    <div class="perm-card bg-white rounded-2xl p-6 shadow-sm border-l-4 border-l-[#4a8aba]">
+      <div class="flex items-center gap-2"><i class="fa-regular fa-infinity text-[#3a6a9a] text-xl"></i><span class="font-bold text-xl text-[#1a3a5a]">永久 Ultra</span></div>
+      <div class="mt-2 bg-[#e8f0fe] rounded-full px-5 py-1.5 inline-block"><span class="text-[#4a7a9a]">¥</span><span class="font-bold text-2xl text-[#1a4a7a]">500</span></div>
+      <div class="mt-4 text-sm text-[#2a4a6a]"><span class="quota-badge">500</span> 额度/月 · <span class="quota-badge">20</span> 默认卡槽</div>
+      <div class="mt-3 text-xs text-[#4a7a9a]"><i class="fa-regular fa-circle-check mr-1"></i>机器人能力 永久赠送</div>
+    </div>
+    <div class="perm-card bg-white rounded-2xl p-6 shadow-sm border-l-4 border-l-[#4a8aba]">
+      <div class="flex items-center gap-2"><i class="fa-regular fa-infinity text-[#3a6a9a] text-xl"></i><span class="font-bold text-xl text-[#1a3a5a]">永久 Max</span></div>
+      <div class="mt-2 bg-[#e8f0fe] rounded-full px-5 py-1.5 inline-block"><span class="text-[#4a7a9a]">¥</span><span class="font-bold text-2xl text-[#1a4a7a]">898</span></div>
+      <div class="mt-4 text-sm text-[#2a4a6a]"><span class="quota-badge">1500</span> 额度/月 · <span class="quota-badge">20</span> 默认卡槽</div>
+      <div class="mt-3 text-xs text-[#4a7a9a]"><i class="fa-regular fa-circle-check mr-1"></i>机器人能力 永久赠送</div>
+    </div>
+    <div class="perm-card bg-white rounded-2xl p-6 shadow-sm border-l-4 border-l-[#4a8aba]">
+      <div class="flex items-center gap-2"><i class="fa-regular fa-star text-[#3a6a9a] text-xl"></i><span class="font-bold text-xl text-[#1a3a5a]">永久商业</span></div>
+      <div class="mt-2 bg-[#e8f0fe] rounded-full px-5 py-1.5 inline-block"><span class="text-[#4a7a9a]">¥</span><span class="font-bold text-2xl text-[#1a4a7a]">978</span></div>
+      <div class="mt-4 text-sm text-[#2a4a6a]"><span class="quota-badge">∞</span> 额度/月 · <span class="quota-badge">∞</span> 默认卡槽</div>
+      <div class="mt-3 text-xs text-[#4a7a9a]"><i class="fa-regular fa-circle-check mr-1"></i>机器人能力 永久赠送</div>
+    </div>
+  </div>
+
+  <!-- ===== 单独商品 ===== -->
+  <div class="section-line mt-12">
+    <div class="icon-wrap"><i class="fa-regular fa-cart-plus"></i></div>
+    <span class="text-2xl font-bold text-[#1a3a5a]">单独商品</span>
+    <span class="text-sm text-[#4a7a9a] font-medium ml-1">灵活补充</span>
+  </div>
+
+  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+    <div class="goods-item bg-white rounded-2xl p-5 shadow-sm flex flex-col items-start">
+      <div class="goods-icon"><span class="goods-icon-text">¥</span></div>
+      <span class="font-semibold text-[#1a3a5a] mt-3">机器人能力</span>
+      <div class="mt-1 font-bold text-xl text-[#1a4a7a]">66 <span class="text-sm font-normal text-[#5a7a9a]">元/月</span></div>
+    </div>
+    <div class="goods-item bg-white rounded-2xl p-5 shadow-sm flex flex-col items-start">
+      <div class="goods-icon"><span class="goods-icon-text">¥</span></div>
+      <span class="font-semibold text-[#1a3a5a] mt-3">套餐额度</span>
+      <div class="mt-1 font-bold text-xl text-[#1a4a7a]">100 <span class="text-sm font-normal text-[#5a7a9a]">元/额度</span></div>
+    </div>
+    <div class="goods-item bg-white rounded-2xl p-5 shadow-sm flex flex-col items-start">
+      <div class="goods-icon"><span class="goods-icon-text">¥</span></div>
+      <span class="font-semibold text-[#1a3a5a] mt-3">额外月卡槽</span>
+      <div class="mt-1 font-bold text-xl text-[#1a4a7a]">20 <span class="text-sm font-normal text-[#5a7a9a]">元/个/月</span></div>
+    </div>
+    <div class="goods-item bg-white rounded-2xl p-5 shadow-sm flex flex-col items-start">
+      <div class="goods-icon"><span class="goods-icon-text">¥</span></div>
+      <span class="font-semibold text-[#1a3a5a] mt-3">额外永久卡槽</span>
+      <div class="mt-1 font-bold text-xl text-[#1a4a7a]">100 <span class="text-sm font-normal text-[#5a7a9a]">元/个</span></div>
+    </div>
+    <div class="goods-item bg-white rounded-2xl p-5 shadow-sm flex flex-col items-start">
+      <div class="goods-icon"><span class="goods-icon-text">¥</span></div>
+      <span class="font-semibold text-[#1a3a5a] mt-3">卡槽付费重置</span>
+      <div class="mt-1 font-bold text-xl text-[#1a4a7a]">35 <span class="text-sm font-normal text-[#5a7a9a]">元/次</span></div>
+    </div>
+  </div>
+
+  <!-- ===== 卡槽讲解 ===== -->
+  <div class="slot-highlight mt-12 py-6 px-6 md:px-8 flex flex-wrap items-center justify-between gap-4">
+    <div class="flex-1 min-w-[200px]">
+      <div class="flex items-center gap-3 text-[#1a3a5a]">
+        <i class="fa-regular fa-server text-2xl text-[#3a7aba]"></i>
+        <h3 class="text-xl font-bold">讲解</h3>
+      </div>
+      <p class="text-[#2a4a6a] text-base mt-2 bg-white/70 rounded-xl px-5 py-3 leading-relaxed">
+        <i class="fa-regular fa-link mr-1.5 text-[#4a7a9a]"></i><strong>卡槽用于绑定租赁服或山头服，卡槽绑定后向该服导入建筑不扣套餐额度；未绑定的普通导入/导出单次收费1额度。</strong>
+      </p>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <div class="footer-divider mt-8 pt-5 text-center text-[#5a7a9a] text-sm">
+    <i class="fa-regular fa-circle-info mr-1"></i> 所有价格单位为人民币（¥）· 套餐及商品最终解释权归 XZ 工作室所有
+  </div>
+
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    if (typeof showTipMessage !== 'undefined') {
+      try {
+        showTipMessage('欢迎使用 建筑工具 订阅中心', 'info', 3000);
+      } catch(e) {}
+    }
+  });
+</script>
+</body>
+</html>
